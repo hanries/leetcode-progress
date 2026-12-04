@@ -1,0 +1,19 @@
+"""The approach I'm thinking of is to start with a subset of size 1, so, every single element in the list
+then size of 2, 3 etc, up to size of the list itself, each time we move the a sliding window, and the sliding window would be the subset. For a list of size n, the total number of possible subsets should be 1 + 2 + ... + n, which is n(n+1)/2, but this problem counts [] as a subset, so n(n+1)/2 + 1 total subsets.
+Oh i just realized this is not subsets, it's sliding window, but in reality, subsets don't have to be in the same sliding window. [1,3] is a subset of [1,2,3]. So this rules out sliding window as a method. For a size n list, there are N choose 1 for size 1, N choose 2 for size 2, etc.
+I think if i were given this problem pencil and paper, I would use a nested loop logic. Again, going from size 1 to size n. everytime i fix the first n-1 elements, and loop throught the remaining list to find the other element. I just realized this doesn't work. e.g. [1,2,3,4,5], we want to be able to find [1,2,4,5]
+I think i found the rule. For every new element in the list, the possible subsets doubles. So there are 2^n total subsets. When constructing the subsets, we just add the new element to every existing subset. Which would create the new subsets we need.
+"""
+class Solution:
+    def subsets(self, nums: list[int]) -> list[list[int]]:
+        ans = [[]]
+
+        #outer loop: Loops from the elements 1 through n
+        for cur in nums:
+            #inner loop: loop through the existing subsets, add the current element and add back to ans
+            #only run for n times
+            for i in range(len(ans)):
+                subset = ans[i].copy()
+                subset.append(cur)
+                ans.append(subset)
+        return ans
