@@ -1,0 +1,24 @@
+"""
+I think this question builds up from the idea of finding the longest subtrsing. I think a way we can do it is to use the same algorithm to find the longest repeating characters.
+So starting with the first character, find how long is its repeating characters. and the substring can use up to k "strikes", so the subtring would only stop when it contains k other characters. A problem that i can see that comes with the algorithm is how to replace characters in the back. e.g. AABBB k = 2, when we look at B, we want to replace the first two letters. So for each potential substring, we try replacing characters in both directions. How do we implement this though?
+The human brain would approah this problem by just looking at where each group is at, and see if replacing chracters could connect them. To do this with programming, I think it will require us to find the index of each character first. But doing it dictionary would still run in the same problem, we need to try to replace letters in both directions.
+So the previous sliding window idea was right, to solve the case like ABBB, we just need to be more rigorous about the condition of moving left. Currently, we move left pointer if we use all the strikes and we can't find another character matching left. But we should only move left when the window contains more than strike invalid characters. so for ABBB, the window would intially be [A,B], there is exactly 1 invalid character. Move right, there is still 1 invalid charcter, so this would handle all the cases. Moving left only after the window has more than strike invalid characters ensures we aren't missing on potentially longer substrings.
+For each window, we need to store the number of appearances that each character has. When highest count + k is smaller than the size of the window, this means the window is invalid
+"""
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        #intialize the window
+        left = 0
+        right = 0
+        #dictionary to store specific counts fo variables,
+        counts = {}
+        #intialize counter variables
+        window = 1 #keep track of window sizes
+        while right < len(s):
+            counts[s[right]] = counts.get(s[right], 0) + 1
+            if max(counts.values()) + k < window: # invalid window
+                counts[s[left]] -= 1
+                left +=1
+            right += 1
+            window = right - left + 1
+        return window - 1
