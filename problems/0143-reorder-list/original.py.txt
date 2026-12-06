@@ -1,0 +1,35 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+"""
+Looking at the problem, I think one way to do it is to have a reversed copy, and then insert the nodes into the original linked list every other one, stop when the length equals to the original list. But the problem asks for modify the head in-place, meaning we can't just create a new list in the reverse order. But it's fine. I think we need to first get a pointer all the way to the end. The left pointer moves to the right, and the right pointer moves left. But how do we move the right pointer backwards? A way to do it is by using stack, when the right pointer moves through the list for the first time, we can add it to a stack. Then pop them in order. Then the end condition could be that when left is not in the stack anymore. meaning it has already been popped.
+This algorithm should work, but there is a memory limit exceeded error, which means there is probably a loop somewhere. After reviewing the cases in more detail, my termination condition needs to get more specific. If the linked list is even numbered, then eventually, the back pointer and the temp pointer would reference the same node, and we should just end it there; if the list is odd numbered, then the back pointer and the left pointer would reference the same node, and we should end it there.
+"""
+class Solution:
+    def reorderList(self, head: ListNode | None) -> None:
+        """
+        Do not return anything, modify head in-place instead.
+        """
+        stack = []
+        right = head
+        left = head
+        dummy = ListNode()
+        dummy.next = head
+
+        #add all the nodes to the stack
+        while right is not None:
+            stack.append(right)
+            right = right.next
+
+        while left is not None:
+            back = stack.pop()
+            temp = left.next
+            if back == left or back == temp:
+                back.next = None
+                break
+            left.next = back
+            left = temp
+            back.next = left
+        return dummy.next
