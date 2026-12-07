@@ -8,7 +8,7 @@ I want to be able to come back to these notes and see what I was thinking, inclu
 
 ## What's here
 
-My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 6. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
+My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 7. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
 
 Each problem has its own page with my thought process. I've included my original code where I still have it. Most of the earlier entries are notes only; I haven't filled in missing code with a new solution and called it my original attempt.
 
@@ -16,7 +16,7 @@ I used ChatGPT and, for some problems, Gemini when I got stuck. I keep the solut
 
 ## Problems I've worked on
 
-There are 36 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
+There are 37 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
 
 | Problem | Journal date | Contents |
 |---|---|---|
@@ -56,6 +56,7 @@ There are 36 problems here, with a second entry for Group Anagrams when I revisi
 | [78. Subsets](problems/0078-subsets/) | 12/4 | Original notes and code; assisted review |
 | [424. Longest Repeating Character Replacement](problems/0424-longest-repeating-character-replacement/) | 12/5 | Original notes and code; assisted alternative |
 | [143. Reorder List](problems/0143-reorder-list/) | 12/6 | Original notes and code; assisted stack cleanup |
+| [654. Maximum Binary Tree](problems/0654-maximum-binary-tree/) | 12/7 | Original notes and code; assisted index-based alternative |
 
 ## How I keep track of attempts
 

@@ -1,0 +1,23 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+"""
+This problem requires some recursive thinking. Given the nums array, we first need to find the largest number. And call the recursive method on the left and the right, passing in the left subarray and the right subarray respectively. The base cases are just when the list has a length of 1, which returns the node, and if the list is empty, then attach None
+"""
+class Solution:
+    def constructMaximumBinaryTree(self, nums: list[int]) -> TreeNode | None:
+        n = len(nums)
+        if n == 0: #base case 1 when the list passed in is empty, so attach an empty node
+            return None
+
+        #recursive case when the list is longer than 1, we need to find the largest number first
+        maxIndex = 0
+        for i in range(n):
+            if nums[i] > nums[maxIndex]:
+                maxIndex = i
+        leftTree = self.constructMaximumBinaryTree(nums[:maxIndex])
+        rightTree = self.constructMaximumBinaryTree(nums[maxIndex+1:])
+        return TreeNode(nums[maxIndex],leftTree, rightTree)
