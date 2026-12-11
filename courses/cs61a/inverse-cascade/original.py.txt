@@ -1,0 +1,26 @@
+"""
+Recursively, the first part of the function should increase the number by digit every time, than decrease by one digit every time
+For this operation, we are dissecting into smaller functions grow() and shrink() that helps me conceptualize what each part is supposed to do.
+"""
+def inverse_cascade(n):
+    if n:
+        grow(n//10)
+        print(n)
+        shrink(n//10)
+def grow(n):
+    if n < 10:
+        print(n)
+        return
+    else:
+        grow(n//10)
+        print(n)
+
+def shrink(n):
+    if n > 10:
+        print(n)
+        shrink(n//10)
+    else:
+        print(n)
+        return
+
+inverse_cascade(1234)
