@@ -16,7 +16,7 @@ I used ChatGPT and, for some problems, Gemini when I got stuck. I keep the solut
 
 ## LeetCode problems I've worked on
 
-There are 37 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
+There are 38 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
 
 | Problem | Journal date | Contents |
 |---|---|---|
@@ -57,10 +57,11 @@ There are 37 problems here, with a second entry for Group Anagrams when I revisi
 | [424. Longest Repeating Character Replacement](problems/0424-longest-repeating-character-replacement/) | 12/5 | Original notes and code; assisted alternative |
 | [143. Reorder List](problems/0143-reorder-list/) | 12/6 | Original notes and code; assisted stack cleanup |
 | [654. Maximum Binary Tree](problems/0654-maximum-binary-tree/) | 12/7 | Original notes and code; assisted index-based alternative |
+| [40. Combination Sum II](problems/0040-combination-sum-ii/) | 12/19 | My first attempt and my solution after hints |
 
 ## CS 61A practice
 
-I also keep my course exercises here. These entries are separate from the 37 LeetCode problems above.
+I also keep my course exercises here. These entries are separate from the 38 LeetCode problems above.
 
 | Exercise | Journal date | Contents |
 |---|---|---|

@@ -1,0 +1,20 @@
+class Solution:
+    def combinationSum2(self, candidates: list[int], target: int) -> list[list[int]]:
+        candidates.sort()
+        ans = []
+        def partition(target, index, curAns):
+            if target == candidates[index]:
+                curAns.append(candidates[index])
+                ans.append(curAns)
+                return
+            if index < 0:
+                return
+            if candidates[index] > target:
+                partition(target, index - 1, curAns)
+                return
+            partition(target, index - 1, curAns)
+            curAns.append(candidates[index])
+            partition(target, index - 1, curAns)
+
+        partition(target, len(candidates) - 1, [])
+        return ans
