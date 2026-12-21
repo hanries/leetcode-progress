@@ -1,0 +1,23 @@
+def add_church(m, n):
+    """Return the Church numeral for m + n, for Church numerals m and n.
+
+    >>> church_to_int(add_church(two, three))
+    5
+    """
+    """
+    add church should return a function that runs f m+n times.
+    breaking down the cases:
+    two(f)(x) returns f(f(x))
+    three(f)(x) return f(f(f(x)))
+    two(three)(x) is the same as three(three(x))(x) which is three squared. 
+    two(three(x)) is the three(x)three(x), or (three+three)(x)
+    but for this function add, which want to do it exactly five times
+    the problem is we can't just call m(x)n(x), which is syntax error
+    maybe we can borrow the idea from successor(). 
+    lambda f: lambda x: f(n(f)(x)). This is a function that applies another f on the prevous function
+    what if we can get m number of nested function instead of just one
+
+    """
+    
+
+    return lambda x:
