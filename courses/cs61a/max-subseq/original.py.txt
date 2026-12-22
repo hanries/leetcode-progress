@@ -1,0 +1,49 @@
+def max_subseq(n, t):
+    """Return the largest subsequence of at most t digits found in n.
+
+    For example, for n = 2012 and t = 2 the subsequences are 2, 0, 1, 2, 20,
+    21, 22, 01, 02, and 12; the largest is 22.
+
+    >>> max_subseq(2012, 2)
+    22
+    >>> max_subseq(20125, 3)
+    225
+    >>> max_subseq(20125, 5)
+    20125
+    >>> max_subseq(20125, 6)  # note that 20125 == 020125
+    20125
+    >>> max_subseq(12345, 3)
+    345
+    >>> max_subseq(12345, 0)  # 0 is of length 0
+    0
+    >>> max_subseq(12345, 1)
+    5
+    >>> # This test checks that you used no loops.
+    >>> import inspect, ast
+    >>> tree = ast.parse(inspect.getsource(max_subseq))
+    >>> [type(x).__name__ for x in ast.walk(tree) if type(x).__name__ in ('For', 'While')]
+    []
+    """
+    """
+    At first sight, we could just use a iterative approach. Fix a digit loop throught the rest to find all possible sequences of size t.
+    But the problem requires us to implement recursion. Taken inspiration from the count_partition algorithm. My intuition is that we should start from the last digit not the first
+    I couldn't really explain why my but I think if i start from the beginning, it's more difficult to select the rest of the digits?
+    But my generel approach is to start from the last digit, and we can partition the sequence to include and exclude the current digit. so there is max_subseq(n//10, t) and n%10 + 10 * max_subseq(n//10, t-1). Then we compare the two subseq
+    After the first run, the function just returns the entire number, not following the t condition. This is because i forgot the == 0 after the n//10 in the first base case
+    I think i finished it. 
+    """
+    # base case 1: when n is single digit we can need more
+    if n//10 == 0 and t > 0:
+      return n
+    #base case two: when we don't need more
+    if t <= 0:
+      return 0
+    
+    include = n % 10 + 10 * max_subseq(n//10, t -1)
+    exclude = max_subseq(n//10, t)
+
+    return max(include, exclude)
+
+max_subseq(20125, 6)
+max_subseq(12345, 0)
+max_subseq(12345, 1)
