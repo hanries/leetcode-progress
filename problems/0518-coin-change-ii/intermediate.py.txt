@@ -1,0 +1,23 @@
+class Solution:
+    def change(self, amount: int, coins: list[int]) -> int:
+        memo = {} # a memo to keep track of the answers we already know
+        i = len(coins) - 1
+        def helper(amount, i):
+            if i < 0 or amount < 0:
+                return 0
+            if amount == 0:
+                return 1
+            key = (amount, i)
+            if key in memo:
+                return memo.get(key)
+
+            last = coins[i]
+
+            with_last = self.change(amount - last, i)
+            without_last = self.change(amount, i-1)
+
+            memo[key] = with_last + without_last
+
+            return memo[key]
+
+        return helper(amount, i)

@@ -8,7 +8,7 @@ I want to be able to come back to these notes and see what I was thinking, inclu
 
 ## What's here
 
-My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 22. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
+My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 23. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
 
 Each problem has its own page with my thought process. I've included my original code where I still have it. Most of the earlier entries are notes only; I haven't filled in missing code with a new solution and called it my original attempt.
 
@@ -16,7 +16,7 @@ I used ChatGPT and, for some problems, Gemini when I got stuck. I keep the solut
 
 ## LeetCode problems I've worked on
 
-There are 38 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
+There are 40 problems here, with a second entry for Group Anagrams when I revisited it. Dates follow my original notes; the year is treated as 2026 based on the conversation where I shared them.
 
 | Problem | Journal date | Contents |
 |---|---|---|
@@ -58,10 +58,12 @@ There are 38 problems here, with a second entry for Group Anagrams when I revisi
 | [143. Reorder List](problems/0143-reorder-list/) | 12/6 | Original notes and code; assisted stack cleanup |
 | [654. Maximum Binary Tree](problems/0654-maximum-binary-tree/) | 12/7 | Original notes and code; assisted index-based alternative |
 | [40. Combination Sum II](problems/0040-combination-sum-ii/) | 12/19 | My first attempt and my solution after hints |
+| [518. Coin Change II](problems/0518-coin-change-ii/) | 12/23 | Recursive solution, memoization attempt and assisted fix |
+| [198. House Robber](problems/0198-house-robber/) | 12/23 | First solution and assisted include/exclude alternative |
 
 ## CS 61A practice
 
-I also keep my course exercises here. These entries are separate from the 38 LeetCode problems above.
+I also keep my course exercises here. These entries are separate from the 40 LeetCode problems above.
 
 | Exercise | Journal date | Contents |
 |---|---|---|

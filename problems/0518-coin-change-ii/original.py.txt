@@ -1,0 +1,10 @@
+class Solution:
+    def change(self, amount: int, coins: list[int]) -> int:
+        if not coins or amount < 0:
+            return 0
+        if amount == 0:
+            return 1
+        last = coins[-1]
+        with_last = self.change(amount - last, coins)
+        without_last = self.change(amount, coins[:-1])
+        return with_last + without_last
