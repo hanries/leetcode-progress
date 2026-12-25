@@ -8,7 +8,7 @@ I want to be able to come back to these notes and see what I was thinking, inclu
 
 ## What's here
 
-My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 23. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
+My [original journal](journal/original-notes.txt) covers November 6 to 25. Later entries are on their individual problem pages, through December 25. I've kept the wording as I wrote it, so some entries have typos or explanations I later realized were wrong. Those corrections are in [separate review notes](journal/review-notes.md).
 
 Each problem has its own page with my thought process. I've included my original code where I still have it. Most of the earlier entries are notes only; I haven't filled in missing code with a new solution and called it my original attempt.
 
@@ -71,6 +71,7 @@ I also keep my course exercises here. These entries are separate from the 40 Lee
 | [Count Coins](courses/cs61a/count-coins/) | 12/19 | Partition reasoning and assisted recursive fix |
 | [Church numerals](courses/cs61a/church-numerals/) | 12/21 | Unfinished addition attempt, assisted solution and lambda walkthrough |
 | [Max Subsequence](courses/cs61a/max-subseq/) | 12/22 | Original recursive solution and base case debugging |
+| [Towers of Hanoi](courses/cs61a/towers-of-hanoi/) | 12/25 | Original solution and why caching skips moves |
 
 
 ## How I keep track of attempts
